@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-quicksand), var(--font-arabic), sans-serif;
+  --font-serif: var(--font-caveat), var(--font-arabic), cursive;
+}
+
+:root {
+  color-scheme: light;
+  /* Pastel pink birthday theme */
+  --background: oklch(0.96 0.03 350);
+  --foreground: oklch(0.38 0.08 5);
+  --card: oklch(0.99 0.008 350);
+  --card-foreground: oklch(0.38 0.08 5);
+  --popover: oklch(0.99 0.008 350);
+  --popover-foreground: oklch(0.38 0.08 5);
+  --primary: oklch(0.68 0.17 355);
+  --primary-foreground: oklch(0.99 0.008 350);
+  --secondary: oklch(0.92 0.05 350);
+  --secondary-foreground: oklch(0.38 0.08 5);
+  --muted: oklch(0.93 0.03 350);
+  --muted-foreground: oklch(0.55 0.07 5);
+  --accent: oklch(0.85 0.09 350);
+  --accent-foreground: oklch(0.38 0.08 5);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.86 0.06 350);
+  --input: oklch(0.86 0.06 350);
+  --ring: oklch(0.68 0.17 355);
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Soft paper/canvas texture over the pastel pink background */
+.paper-texture {
+  background-color: var(--background);
+  background-image: radial-gradient(
+      oklch(0.9 0.05 350 / 0.35) 0.8px,
+      transparent 0.8px
+    ),
+    radial-gradient(oklch(1 0 0 / 0.5) 1px, transparent 1px);
+  background-size: 18px 18px, 26px 26px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Hand-drawn crayon border */
+.crayon-border {
+  border: 4px dashed oklch(0.68 0.17 355 / 0.7);
+  border-radius: 24px 20px 26px 18px;
+  box-shadow: 0 0 0 6px oklch(0.99 0.008 350),
+    0 12px 40px oklch(0.68 0.17 355 / 0.25);
+}
+
+/* Polaroid frame with subtle wax-crayon texture */
+.polaroid {
+  background: repeating-linear-gradient(
+    45deg,
+    oklch(0.99 0.005 350),
+    oklch(0.99 0.005 350) 6px,
+    oklch(0.97 0.01 350) 6px,
+    oklch(0.97 0.01 350) 12px
+  );
+  padding: 10px 10px 40px 10px;
+  box-shadow: 0 8px 24px oklch(0.4 0.08 5 / 0.18);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.5s ease;
+}
+
+.polaroid:hover,
+.polaroid:active {
+  transform: rotate(0deg) scale(1.05) !important;
+  box-shadow: 0 0 30px oklch(0.75 0.15 355 / 0.65),
+    0 12px 32px oklch(0.4 0.08 5 / 0.2);
+  z-index: 20;
+}
+
+/* Continuous floating for background crayon doodles */
+@keyframes floatingDoodles {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.floating-doodle {
+  animation: floatingDoodles 5s ease-in-out infinite;
+}
+
+/* Splash fade */
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.splash-text {
+  animation: splashFadeIn 1.6s ease-out both;
+}
+
+/* Sprinkle stars falling after opening the gift */
+@keyframes sprinkleFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10vh) rotate(0deg) scale(0.6);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(360deg) scale(1.1);
+  }
+}
+
+.sprinkle-star {
+  animation: sprinkleFall linear both;
+}
+
+/* Photos gliding in from margins with a spring curve */
+.glide-in {
+  opacity: 0;
+  transition: opacity 0.9s ease,
+    translate 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glide-in.from-left {
+  translate: -80px 0;
+}
+
+.glide-in.from-right {
+  translate: 80px 0;
+}
+
+.glide-in.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Heartbeat for the floating relaunch button */
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.15);
+  }
+  20% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.12);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+/* Gift button wiggle */
+@keyframes giftWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-2deg) scale(1.03);
+  }
+  75% {
+    transform: rotate(2deg) scale(1.03);
+  }
+}
+
+.gift-button {
+  animation: giftWiggle 1.6s ease-in-out infinite;
+}
